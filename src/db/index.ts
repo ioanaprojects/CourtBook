@@ -6,7 +6,7 @@ import * as schema from "./schema";
 
 /**
  * HTTP driver: one round trip per query, ideal for serverless reads.
- * It doesn't support interactive transactions; CB-31 (booking hold) adds a
+ * It doesn't support interactive transactions; IOA-35 (booking hold) adds a
  * pooled/websocket client for that.
  */
 const sql = neon(env.DATABASE_URL);

@@ -103,4 +103,4 @@ Notes:
 - All timestamps are stored in UTC (`timestamptz`); each club has an IANA `timezone` used for display.
 - `opening_hours` has one row per open day (`0` = Sunday … `6` = Saturday). No row = closed.
 - Prices are stored in cents (`RON` by default).
-- The overlap guard for bookings (`EXCLUDE USING gist`) comes with CB-31.
+- The overlap guard for bookings (`EXCLUDE USING gist`) comes with IOA-35.

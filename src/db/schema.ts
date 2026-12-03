@@ -56,7 +56,7 @@ const timestamps = {
 };
 
 // ---------------------------------------------------------------------------
-// Auth.js tables (shape required by @auth/drizzle-adapter, wired up in CB-7)
+// Auth.js tables (shape required by @auth/drizzle-adapter, wired up in IOA-11)
 // ---------------------------------------------------------------------------
 
 export const users = pgTable("users", {
@@ -206,7 +206,7 @@ export const openingHours = pgTable(
 
 /**
  * Hourly price for a time window on given days. sportId = null applies to all
- * sports at the club. Overlapping rules are prevented in the admin editor (CB-46).
+ * sports at the club. Overlapping rules are prevented in the admin editor (IOA-50).
  */
 export const pricingRules = pgTable(
   "pricing_rules",
@@ -260,7 +260,7 @@ export const bookings = pgTable(
     index("bookings_user_idx").on(t.userId),
     index("bookings_status_idx").on(t.status),
     check("bookings_time_order", sql`${t.endsAt} > ${t.startsAt}`),
-    // The overlap guard (EXCLUDE USING gist) is added in CB-31.
+    // The overlap guard (EXCLUDE USING gist) is added in IOA-35.
   ],
 );
 
