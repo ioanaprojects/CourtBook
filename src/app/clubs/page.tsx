@@ -1,8 +1,6 @@
 import { ClubCard } from "@/components/clubs/club-card";
 import { getClubCards } from "@/db/queries/clubs";
 
-// Club list changes whenever an admin edits a club or its pricing, so this
-// is never safe to prerender once and reuse.
 export const dynamic = "force-dynamic";
 
 export default async function ClubsPage() {
